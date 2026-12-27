@@ -5,6 +5,7 @@ from pathlib import Path
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
+from langchain_core.stores import InMemoryStore
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = PROJECT_ROOT / "notebooks" / "output"
@@ -138,3 +139,8 @@ def chroma_search(db: Chroma, query: str, k: int = 4, where: dict | None = None)
     return [
         (Document(page_content=d.page_content, metadata=from_chroma_metadata(d.metadata)), 1 - distance) for d, distance in hits
     ]
+
+def build_docstore(parents: list[Document]) -> InMemoryStore:
+    store = InMemoryStore()
+    store.mset([(p.metadata["parent_id"], p) for p in parents])
+    return store
