@@ -14,3 +14,6 @@ wheels/
 
 # secrets
 .env
+
+# exclude chroma database output folder
+notebooks/output/chroma_db
